@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-native",
+    "types": ["react-native", "jest", "expo"],
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["App.tsx", "src"],
+  "exclude": ["node_modules"]
+}
