@@ -11,7 +11,9 @@
     "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
+      "@openlingo/shared": ["packages/shared/index"],
       "@openlingo/shared/*": ["packages/shared/*"]
     }
   }
 }
+

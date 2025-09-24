@@ -5,6 +5,7 @@
     "types": ["react-native", "jest", "expo"],
     "allowSyntheticDefaultImports": true
   },
-  "include": ["App.tsx", "src"],
+  "include": ["App.tsx", "index.ts", "src"],
   "exclude": ["node_modules"]
 }
+
