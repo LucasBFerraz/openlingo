@@ -1,24 +1,14 @@
-# syntax=docker/dockerfile:1
-
-FROM node:20-alpine AS base
+# Etapa 1 - Build
+FROM node:20-alpine AS builder
 WORKDIR /app
+COPY apps/web ./apps/web
+WORKDIR /app/apps/web
+RUN npm install && npm run build
 
-# Install dependencies using workspaces for better caching
-COPY package.json tsconfig.base.json ./
-COPY apps/web/package.json apps/web/package.json
-COPY apps/mobile/package.json apps/mobile/package.json
-COPY packages/shared/package.json packages/shared/package.json
-
-RUN npm install
-
-# Build web app assets
-COPY . .
-RUN npm run web:build
-
-FROM nginx:1.27-alpine AS runner
-
-# Copy built web assets to nginx html directory
-COPY --from=base /app/apps/web/dist /usr/share/nginx/html
+# Etapa 2 - Run
+FROM nginx:1.25-alpine
+WORKDIR /usr/share/nginx/html
+COPY --from=builder /app/apps/web/dist ./
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80

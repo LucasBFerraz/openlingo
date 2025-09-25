@@ -1,9 +1,1 @@
 node_modules
-npm-debug.log*
-dist
-.expo
-.expo-shared
-.vscode
-.idea
-.DS_Store
-coverage
